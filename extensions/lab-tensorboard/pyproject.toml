@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lab-tensorboard"
+version = "0.1.0"
+description = "External Labrys subcommand for syncing and viewing remote TensorBoard logs locally."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "cryptography>=42.0",
+    "prompt-toolkit>=3.0.52",
+    "rich>=13.7",
+    "tensorboard>=2.18",
+]
+
+[project.scripts]
+lab-tensorboard = "lab_tensorboard.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lab_tensorboard"]

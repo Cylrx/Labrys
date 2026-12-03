@@ -61,6 +61,14 @@ For an agent or repeated CLI work, start with
 One authorization supports cluster discovery, resource snapshots and native kubectl access; follow
 the [agent workflow](docs/manual.md#ai-agents-and-automation).
 
+## Extensions
+
+External subcommands live under [`extensions/`](extensions/) as independent packages so they keep
+their own dependencies and install environments separate from `lab`:
+
+- [`lab-tensorboard`](extensions/lab-tensorboard/README.md) — incrementally syncs remote TensorBoard logs through
+  Labrys and serves TensorBoard locally on `127.0.0.1` (`uv tool install ./extensions/lab-tensorboard`).
+
 ## Documentation
 
 Run `man lab` for setup, commands, examples and troubleshooting. `man labrys`
